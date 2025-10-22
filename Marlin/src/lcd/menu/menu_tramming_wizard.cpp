@@ -26,11 +26,7 @@
 
 #include "../../inc/MarlinConfigPre.h"
 
-<<<<<<< HEAD:Marlin/src/lcd/menu/menu_tramming.cpp
-#if BOTH(HAS_MARLINUI_MENU, ASSISTED_TRAMMING_WIZARD)
-=======
 #if ALL(HAS_MARLINUI_MENU, ASSISTED_TRAMMING_WIZARD)
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/menu/menu_tramming_wizard.cpp
 
 #include "menu_item.h"
 
@@ -57,13 +53,7 @@ static int8_t reference_index; // = 0
 #endif
 
 static bool probe_single_point() {
-<<<<<<< HEAD:Marlin/src/lcd/menu/menu_tramming.cpp
-  do_blocking_move_to_z(TERN(BLTOUCH, Z_CLEARANCE_DEPLOY_PROBE, Z_CLEARANCE_BETWEEN_PROBES));
-  // Stow after each point with BLTouch "HIGH SPEED" mode for push-pin safety
-  const float z_probed_height = probe.probe_at_point(tramming_points[tram_index], TERN0(BLTOUCH, bltouch.high_speed_mode) ? PROBE_PT_STOW : PROBE_PT_RAISE, 0, true);
-=======
   const float z_probed_height = probe.probe_at_point(tramming_points[tram_index], PROBE_PT_RAISE);
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/menu/menu_tramming_wizard.cpp
   z_measured[tram_index] = z_probed_height;
   if (reference_index < 0) reference_index = tram_index;
   move_to_tramming_wait_pos();

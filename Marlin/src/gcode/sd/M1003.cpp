@@ -1,10 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
-<<<<<<<< HEAD:Marlin/src/gcode/host/M154.cpp
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
-========
  * Copyright (c) 2024 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/gcode/sd/M1003.cpp
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -24,26 +20,8 @@
  *
  */
 
-#include "../../inc/MarlinConfigPre.h"
+#include "../../inc/MarlinConfig.h"
 
-<<<<<<<< HEAD:Marlin/src/gcode/host/M154.cpp
-#if ENABLED(AUTO_REPORT_POSITION)
-
-#include "../gcode.h"
-#include "../../module/motion.h"
-
-/**
- * M154: Set position auto-report interval. M154 S<seconds>
- */
-void GcodeSuite::M154() {
-
-  if (parser.seenval('S'))
-    position_auto_reporter.set_interval(parser.value_byte());
-
-}
-
-#endif // AUTO_REPORT_POSITION
-========
 #if ENABLED(ONE_CLICK_PRINT)
 
 #include "../gcode.h"
@@ -56,4 +34,3 @@ void GcodeSuite::M154() {
 void GcodeSuite::M1003() { card.cdroot(); }
 
 #endif // ONE_CLICK_PRINT
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/gcode/sd/M1003.cpp

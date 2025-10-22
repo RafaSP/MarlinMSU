@@ -19,13 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_wired.cpp
-#include "../platforms.h"
-
-#ifdef HAL_STM32
-=======
 #include "../../platforms.h"
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/eeprom/eeprom_wired.cpp
 
 #ifdef __PLAT_RP2040__
 
@@ -82,8 +76,4 @@ bool PersistentStore::read_data(int &pos, uint8_t *value, size_t size, uint16_t 
 }
 
 #endif // USE_WIRED_EEPROM
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_wired.cpp
-#endif // HAL_STM32
-=======
 #endif // __PLAT_RP2040__
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/eeprom/eeprom_wired.cpp

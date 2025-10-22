@@ -19,13 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_sram.cpp
-#include "../platforms.h"
-
-#ifdef HAL_STM32
-=======
 #include "../../platforms.h"
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_sram.cpp
 
 #ifdef HAL_STM32
 

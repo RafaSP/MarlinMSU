@@ -1,10 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
-<<<<<<<< HEAD:Marlin/src/tests/marlin_tests.cpp
- * Copyright (c) 2022 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
-========
  * Copyright (c) 2024 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/fast_pwm.cpp
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -23,40 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<<< HEAD:Marlin/src/tests/marlin_tests.cpp
-========
 #include "../platforms.h"
 
 #ifdef __PLAT_RP2040__
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/fast_pwm.cpp
 
-#include "../inc/MarlinConfigPre.h"
+#include "../../inc/MarlinConfigPre.h"
 
-<<<<<<<< HEAD:Marlin/src/tests/marlin_tests.cpp
-#if ENABLED(MARLIN_TEST_BUILD)
-
-#include "../module/endstops.h"
-#include "../module/motion.h"
-#include "../module/planner.h"
-#include "../module/settings.h"
-#include "../module/stepper.h"
-#include "../module/temperature.h"
-
-// Individual tests are localized in each module.
-// Each test produces its own report.
-
-// Startup tests are run at the end of setup()
-void runStartupTests() {
-  // Call post-setup tests here to validate behaviors.
-}
-
-// Periodic tests are run from within loop()
-void runPeriodicTests() {
-  // Call periodic tests here to validate behaviors.
-}
-
-#endif // MARLIN_TEST_BUILD
-========
 #include "HAL.h"
 #include "pinDefinitions.h"
 
@@ -73,4 +41,3 @@ void MarlinHAL::set_pwm_frequency(const pin_t pin, const uint16_t f_desired) {
 }
 
 #endif // __PLAT_RP2040__
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/fast_pwm.cpp

@@ -19,13 +19,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_if_iic.cpp
-
-#include "../platforms.h"
-
-#ifdef HAL_STM32
-========
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/eeprom/eeprom_if_iic.cpp
 
 /**
  * Platform-independent Arduino functions for I2C EEPROM.
@@ -34,22 +27,6 @@
 
 #ifdef __STM32F1__
 
-<<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_if_iic.cpp
-#if ENABLED(IIC_BL24CXX_EEPROM)
-
-#include "../../libs/BL24CXX.h"
-#include "../shared/eeprom_if.h"
-
-void eeprom_init() { BL24CXX::init(); }
-
-// ------------------------
-// Public functions
-// ------------------------
-
-void eeprom_write_byte(uint8_t *pos, uint8_t value) {
-  const unsigned eeprom_address = (unsigned)pos;
-  return BL24CXX::writeOneByte(eeprom_address, value);
-========
 #include "../../../inc/MarlinConfig.h"
 
 #if ENABLED(IIC_BL24CXX_EEPROM)
@@ -66,7 +43,6 @@ void eeprom_init() { BL24CXX::init(); }
 void eeprom_write_byte(uint8_t *pos, uint8_t value) {
   const unsigned eeprom_address = (unsigned)pos;
   BL24CXX::writeOneByte(eeprom_address, value);
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/eeprom/eeprom_if_iic.cpp
 }
 
 uint8_t eeprom_read_byte(uint8_t *pos) {
@@ -75,8 +51,4 @@ uint8_t eeprom_read_byte(uint8_t *pos) {
 }
 
 #endif // IIC_BL24CXX_EEPROM
-<<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_if_iic.cpp
-#endif // HAL_STM32
-========
 #endif // __STM32F1__
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/eeprom/eeprom_if_iic.cpp

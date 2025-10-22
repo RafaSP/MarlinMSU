@@ -20,7 +20,7 @@
 *****************************************************************************
 ** @attention
 **
-** Copyright (c) 2014 Ac6
+** <h2><center>&copy; COPYRIGHT(c) 2014 Ac6</center></h2>
 **
 ** Redistribution and use in source and binary forms, with or without modification,
 ** are permitted provided that the following conditions are met:
@@ -52,10 +52,7 @@ ENTRY(Reset_Handler)
 
 /* Highest address of the user mode stack */
 _estack = 0x20010000;    /* end of RAM */
-<<<<<<<< HEAD:buildroot/share/PlatformIO/variants/MARLIN_ARTILLERY_RUBY/ldscript.ld
-========
 
->>>>>>>> upstream/release-2.1.3-beta3:buildroot/share/PlatformIO/variants/MARLIN_F401RE_CREALITY/ldscript.ld
 /* Generate a link error if heap and stack don't fit into RAM */
 _Min_Heap_Size = 0x200;      /* required amount of heap  */
 _Min_Stack_Size = 0x400; /* required amount of stack */
@@ -63,15 +60,8 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Specify the memory areas */
 MEMORY
 {
-<<<<<<<< HEAD:buildroot/share/PlatformIO/variants/MARLIN_ARTILLERY_RUBY/ldscript.ld
-BOOT (rx)             : ORIGIN = 0x08000000, LENGTH = 16K
-EMULATED_EEPROM (rx)  : ORIGIN = 0x08004000, LENGTH = 16K
-FLASH (rx)            : ORIGIN = 0x08008000, LENGTH = 256K - 16K * 2
-RAM (xrw)             : ORIGIN = 0x20000000, LENGTH = 64K
-========
 FLASH (rx)     : ORIGIN = 0x8000000 + LD_FLASH_OFFSET, LENGTH = LD_MAX_SIZE - LD_FLASH_OFFSET
 RAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 64K
->>>>>>>> upstream/release-2.1.3-beta3:buildroot/share/PlatformIO/variants/MARLIN_F401RE_CREALITY/ldscript.ld
 }
 
 /* Define output sections */
@@ -83,14 +73,7 @@ SECTIONS
     . = ALIGN(4);
     KEEP(*(.isr_vector)) /* Startup code */
     . = ALIGN(4);
-  } >BOOT
-
-  .boot :
-  {
-    . = ALIGN(4);
-    *(.text.Reset_Handler)
-    . = ALIGN(4);
-  } >BOOT
+  } >FLASH
 
   /* The program code and other data goes into FLASH */
   .text ALIGN(4):

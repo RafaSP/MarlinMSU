@@ -1,10 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
-<<<<<<<< HEAD:Marlin/src/gcode/temp/M123.cpp
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
-========
  * Copyright (c) 2024 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/MarlinSerial.cpp
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -23,42 +19,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<<< HEAD:Marlin/src/gcode/temp/M123.cpp
-========
 #include "../platforms.h"
 
 #ifdef __PLAT_RP2040__
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/MarlinSerial.cpp
 
 #include "../../inc/MarlinConfig.h"
 #include "MarlinSerial.h"
 
-<<<<<<<< HEAD:Marlin/src/gcode/temp/M123.cpp
-#if HAS_FANCHECK
-
-#include "../gcode.h"
-#include "../../feature/fancheck.h"
-
-/**
- * M123: Report fan states -or- set interval for auto-report
- *
- *   S<seconds> : Set auto-report interval
- */
-void GcodeSuite::M123() {
-
-  #if ENABLED(AUTO_REPORT_FANS)
-    if (parser.seenval('S')) {
-      fan_check.auto_reporter.set_interval(parser.value_byte());
-      return;
-    }
-  #endif
-
-  fan_check.print_fan_states();
-
-}
-
-#endif // HAS_FANCHECK
-========
 #if ENABLED(EMERGENCY_PARSER)
   #include "../../feature/e_parser.h"
 #endif
@@ -70,4 +37,3 @@ void GcodeSuite::M123() {
 #endif
 
 #endif // __PLAT_RP2040__
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/RP2040/MarlinSerial.cpp

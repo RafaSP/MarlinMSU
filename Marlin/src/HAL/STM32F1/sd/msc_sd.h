@@ -1,11 +1,7 @@
 /**
  * Marlin 3D Printer Firmware
-<<<<<<<< HEAD:Marlin/src/pins/stm32f1/pins_CREALITY_V24S1.h
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
-========
  * Copyright (c) 2020 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  * Copyright (c) 2019 BigTreeTech [https://github.com/bigtreetech]
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/sd/msc_sd.h
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -26,21 +22,6 @@
  */
 #pragma once
 
-<<<<<<<< HEAD:Marlin/src/pins/stm32f1/pins_CREALITY_V24S1.h
-/**
- * Creality v2.4.S1 (STM32F103RE / STM32F103RC) v101 as found in the Ender 7
- */
-
-#define BOARD_INFO_NAME      "Creality v2.4.S1 V101"
-#define DEFAULT_MACHINE_NAME "Creality3D"
-
-//
-// Heaters
-//
-#define HEATER_BED_PIN                      PA15  // HOT BED
-
-#include "pins_CREALITY_V4.h"
-========
 #include <USBComposite.h>
 
 #include "../../../inc/MarlinConfigPre.h"
@@ -50,4 +31,3 @@ extern USBMassStorage MarlinMSC;
 extern Serial1Class<USBCompositeSerial> MarlinCompositeSerial;
 
 void MSC_SD_init();
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/sd/msc_sd.h

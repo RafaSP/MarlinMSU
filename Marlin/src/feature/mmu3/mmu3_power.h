@@ -1,10 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
-<<<<<<<< HEAD:Marlin/src/HAL/SAMD21/inc/Conditionals_adv.h
- * Copyright (c) 2022 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
-========
  * Copyright (c) 2024 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/feature/mmu3/mmu3_power.h
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -23,14 +19,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
+#pragma once
 
 /**
-<<<<<<<< HEAD:Marlin/src/HAL/SAMD21/inc/Conditionals_adv.h
- * SAMD21 HAL developed by Bart Meijer (brupje)
- * Based on SAMD51 HAL by Giuliano Zaro (AKA GMagician)
- */
-#pragma once
-========
  * mmu2_power.h
  */
 
@@ -43,4 +34,3 @@ void power_off();
 void power_reset();
 
 } // MMU3
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/feature/mmu3/mmu3_power.h

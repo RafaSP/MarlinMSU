@@ -19,13 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_flash.cpp
-#include "../platforms.h"
-
-#ifdef HAL_STM32
-=======
 #include "../../platforms.h"
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_flash.cpp
 
 #ifdef HAL_STM32
 
@@ -34,10 +28,6 @@
 #if ENABLED(FLASH_EEPROM_EMULATION)
 
 #include "../../shared/eeprom_api.h"
-
-// Better: "utility/stm32_eeprom.h", but only after updating stm32duino to 2.0.0
-// Use EEPROM.h for compatibility, for now.
-#include <EEPROM.h>
 
 // Better: "utility/stm32_eeprom.h", but only after updating stm32duino to 2.0.0
 // Use EEPROM.h for compatibility, for now.
@@ -200,14 +190,10 @@ bool PersistentStore::access_finish() {
           DEBUG_ECHOLNPGM("HAL_FLASHEx_Erase=", status);
           DEBUG_ECHOLNPGM("GetError=", HAL_FLASH_GetError());
           DEBUG_ECHOLNPGM("SectorError=", SectorError);
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_flash.cpp
-          LOCK_FLASH();
-=======
           if (flash_unlocked) {
             HAL_FLASH_Lock();
             flash_unlocked = false;
           }
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_flash.cpp
           return false;
         }
       }
@@ -220,20 +206,11 @@ bool PersistentStore::access_finish() {
 
       uint32_t offset = 0,
                address = SLOT_ADDRESS(current_slot),
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_flash.cpp
-               address_end = address + MARLIN_EEPROM_SIZE,
-               data = 0;
-=======
                address_end = address + MARLIN_EEPROM_SIZE;
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_flash.cpp
 
       bool success = true;
 
       while (address < address_end) {
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_flash.cpp
-        memcpy(&data, ram_eeprom + offset, sizeof(data));
-        status = HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, address, data);
-=======
         #ifdef STM32H7xx
           status = HAL_FLASH_Program(FLASH_TYPEPROGRAM_FLASHWORD, address, uint32_t(ram_eeprom + offset));
         #else
@@ -241,7 +218,6 @@ bool PersistentStore::access_finish() {
           //status = HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, address, data);
           status = HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, address, *(uint32_t*)(ram_eeprom + offset)); // IRON, OPTIMIZED
         #endif
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_flash.cpp
         if (status == HAL_OK) {
           address += FLASHWORD_SIZE;
           offset += FLASHWORD_SIZE;

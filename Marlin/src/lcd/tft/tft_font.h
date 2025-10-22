@@ -1,6 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2020 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -21,27 +21,6 @@
  */
 #pragma once
 
-<<<<<<<< HEAD:Marlin/src/lcd/extui/dgus_reloaded/DGUSSetupHandler.h
-namespace DGUSSetupHandler {
-
-  #if ENABLED(SDSUPPORT)
-    bool Print();
-  #endif
-  bool PrintStatus();
-  bool PrintAdjust();
-  bool LevelingMenu();
-  bool LevelingOffset();
-  bool LevelingManual();
-  bool LevelingAutomatic();
-  bool LevelingProbing();
-  bool Filament();
-  bool Move();
-  bool Gcode();
-  bool PID();
-  bool Infos();
-
-}
-========
 #define JOIN(A,B,C)         CAT(CAT(A, B), C)
 #define MENU_FONT_NAME      JOIN(FONT_FAMILY, _, FONT_SIZE)
 #define SYMBOLS_FONT_NAME   JOIN(FONT_FAMILY, _Symbols_, FONT_SIZE)
@@ -53,4 +32,3 @@ extern const uint8_t SYMBOLS_FONT_NAME[];
   #define EXTRA_FONT_NAME   JOIN(FONT_FAMILY, JOIN(_, FONT_EXTRA, _), FONT_SIZE)
   extern const uint8_t EXTRA_FONT_NAME[];
 #endif
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/tft/tft_font.h

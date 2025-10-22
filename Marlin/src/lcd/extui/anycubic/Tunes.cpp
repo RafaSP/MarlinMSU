@@ -21,15 +21,7 @@
  */
 
 /**
-<<<<<<<< HEAD:Marlin/src/lcd/extui/anycubic_chiron/Tunes.cpp
- * lcd/extui/anycubic_chiron/Tunes.cpp
- *
- * Extensible_UI implementation for Anycubic Chiron
- * Written By Nick Wells, 2020 [https://github.com/SwiftNick]
- *  (not affiliated with Anycubic, Ltd.)
-========
  * lcd/extui/anycubic/Tunes.cpp
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/extui/anycubic/Tunes.cpp
  */
 
 /***********************************************************************
@@ -38,35 +30,15 @@
  ***********************************************************************/
 
 #include "../../../inc/MarlinConfigPre.h"
-<<<<<<<< HEAD:Marlin/src/lcd/extui/anycubic_chiron/Tunes.cpp
-
-// TODO: Use Marlin's built-in tone player instead.
-========
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/extui/anycubic/Tunes.cpp
 
 #if ANY(ANYCUBIC_LCD_CHIRON, ANYCUBIC_LCD_VYPER)
 
 #include "Tunes.h"
-<<<<<<<< HEAD:Marlin/src/lcd/extui/anycubic_chiron/Tunes.cpp
-========
 #include "../../../libs/buzzer.h"
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/extui/anycubic/Tunes.cpp
 #include "../ui_api.h"
 
 namespace Anycubic {
 
-<<<<<<<< HEAD:Marlin/src/lcd/extui/anycubic_chiron/Tunes.cpp
-  void PlayTune(uint8_t beeperPin, const uint16_t *tune, uint8_t speed=1) {
-    uint8_t pos = 1;
-    const uint16_t wholenotelen = tune[0] / speed;
-    do {
-      const uint16_t freq = tune[pos], notelen = wholenotelen / tune[pos + 1];
-      ::tone(beeperPin, freq, notelen);
-      ExtUI::delay_ms(notelen);
-      pos += 2;
-      if (pos >= MAX_TUNE_LENGTH) break;
-    } while (tune[pos] != n_END);
-========
   void playTune(const uint16_t *tune, const uint8_t speed/*=1*/) {
     const uint16_t wholenotelen = tune[0] / speed;
     for (uint8_t pos = 1; pos < MAX_TUNE_LENGTH; pos += 2) {
@@ -74,7 +46,6 @@ namespace Anycubic {
       if (freq == n_END) break;
       BUZZ(wholenotelen / tune[pos + 1], freq);
     }
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/extui/anycubic/Tunes.cpp
   }
 
 }

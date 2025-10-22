@@ -21,15 +21,9 @@
  *
  */
 #ifdef __STM32F1__
-<<<<<<< HEAD:Marlin/src/HAL/STM32F1/msc_sd.cpp
-
-#include "../../inc/MarlinConfigPre.h"
-
-=======
 
 #include "../../../inc/MarlinConfigPre.h"
 
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32F1/sd/msc_sd.cpp
 #if HAS_SD_HOST_DRIVE
 
 #include "msc_sd.h"

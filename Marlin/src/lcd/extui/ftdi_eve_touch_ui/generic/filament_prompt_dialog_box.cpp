@@ -29,84 +29,7 @@
 
 constexpr static FilamentPromptDialogBoxData &mydata = screen_data.FilamentPromptDialogBox;
 
-#define GRID_COLS 2
-#define GRID_ROWS 8
-
 using namespace FTDI;
-<<<<<<<< HEAD:Marlin/src/lcd/extui/ftdi_eve_touch_ui/generic/spinner_dialog_box.cpp
-using namespace ExtUI;
-using namespace Theme;
-
-constexpr static SpinnerDialogBoxData &mydata = screen_data.SpinnerDialogBox;
-
-void SpinnerDialogBox::onEntry() {
-  UIScreen::onEntry();
-  mydata.auto_hide = true;
-}
-
-void SpinnerDialogBox::onExit() {
-  CommandProcessor cmd;
-  cmd.stop().execute();
-}
-
-void SpinnerDialogBox::onRefresh() {
-  using namespace FTDI;
-  DLCache dlcache(SPINNER_CACHE);
-  CommandProcessor cmd;
-  cmd.cmd(CMD_DLSTART);
-  if (dlcache.has_data())
-    dlcache.append();
-  else
-    dlcache.store(SPINNER_DL_SIZE);
-  cmd.spinner(BTN_POS(1,4), BTN_SIZE(2,3)).execute();
-}
-
-void SpinnerDialogBox::onRedraw(draw_mode_t) {
-}
-
-void SpinnerDialogBox::show(FSTR_P fstr) {
-  CommandProcessor cmd;
-  if (AT_SCREEN(SpinnerDialogBox)) cmd.stop().execute();
-  cmd.cmd(CMD_DLSTART)
-     .cmd(CLEAR_COLOR_RGB(bg_color))
-     .cmd(CLEAR(true,true,true))
-     .cmd(COLOR_RGB(bg_text_enabled))
-     .tag(0);
-  draw_text_box(cmd, BTN_POS(1,1), BTN_SIZE(2,3), fstr, OPT_CENTER, font_large);
-  DLCache dlcache(SPINNER_CACHE);
-  if (!dlcache.store(SPINNER_DL_SIZE)) {
-    SERIAL_ECHO_MSG("CachedScreen::storeBackground() failed: not enough DL cache space");
-    cmd.cmd(CMD_DLSTART).cmd(CLEAR(true,true,true));
-    dlcache.store(SPINNER_DL_SIZE);
-  }
-  if (AT_SCREEN(SpinnerDialogBox))
-    cmd.spinner(BTN_POS(1,4), BTN_SIZE(2,3)).execute();
-  else
-    GOTO_SCREEN(SpinnerDialogBox);
-  mydata.auto_hide = false;
-}
-
-void SpinnerDialogBox::hide() {
-  GOTO_PREVIOUS();
-}
-
-void SpinnerDialogBox::enqueueAndWait(FSTR_P fstr, FSTR_P commands) {
-  show(fstr);
-  ExtUI::injectCommands(commands);
-  mydata.auto_hide = true;
-}
-
-void SpinnerDialogBox::enqueueAndWait(FSTR_P fstr, char *commands) {
-  show(fstr);
-  ExtUI::injectCommands(commands);
-  mydata.auto_hide = true;
-}
-
-void SpinnerDialogBox::onIdle() {
-  if (mydata.auto_hide && !commandsInQueue() && TERN1(HOST_KEEPALIVE_FEATURE, gcode.busy_state == gcode.NOT_BUSY)) {
-    mydata.auto_hide = false;
-    hide();
-========
 using namespace Theme;
 
 void FilamentPromptDialogBox::onEntry() {
@@ -118,7 +41,6 @@ void FilamentPromptDialogBox::onRedraw(draw_mode_t what) {
   if (what & FOREGROUND) {
     drawMessage(GET_TEXT_F(MSG_FILAMENT_CHANGE_PURGE_CONTINUE));
     drawFilamentButtons();
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/extui/ftdi_eve_touch_ui/generic/filament_prompt_dialog_box.cpp
   }
 }
 

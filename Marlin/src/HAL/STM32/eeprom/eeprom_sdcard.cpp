@@ -20,11 +20,7 @@
  *
  */
 
-<<<<<<< HEAD:Marlin/src/HAL/STM32/eeprom_sdcard.cpp
-#include "../platforms.h"
-=======
 #include "../../platforms.h"
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/eeprom/eeprom_sdcard.cpp
 
 #ifdef HAL_STM32
 

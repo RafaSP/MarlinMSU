@@ -126,17 +126,10 @@ static const uint8_t u8g_dev_st7565_64128n_HAL_init_seq[] PROGMEM = {
 };
 
 static const uint8_t u8g_dev_st7565_64128n_HAL_data_start[] PROGMEM = {
-<<<<<<< HEAD:Marlin/src/lcd/dogm/u8g_dev_st7565_64128n_HAL.cpp
-  U8G_ESC_ADR(0),             // instruction mode
-  U8G_ESC_CS(1),              // enable chip
-  ST7565_COLUMN_ADR(ST7565_XOFFSET), // high 4 bits to 0, low 4 bits to 0. Changed for DisplayTech 64128N
-  U8G_ESC_END                 // end of sequence
-=======
   U8G_ESC_ADR(0),             // Instruction mode
   U8G_ESC_CS(1),              // Enable chip
   ST7565_COLUMN_ADR(ST7565_XOFFSET), // High 4 bits to 0, low 4 bits to 0. Changed for DisplayTech 64128N
   U8G_ESC_END                 // End of sequence
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/dogm/u8g/u8g_dev_st7565_64128n_HAL.cpp
 };
 
 static const uint8_t u8g_dev_st7565_64128n_HAL_sleep_on[] PROGMEM = {

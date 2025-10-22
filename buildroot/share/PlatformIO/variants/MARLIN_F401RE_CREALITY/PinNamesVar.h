@@ -30,8 +30,4 @@
   USB_OTG_FS_ID = PA_10,
   USB_OTG_FS_DM = PA_11,
   USB_OTG_FS_DP = PA_12,
-<<<<<<<< HEAD:buildroot/share/PlatformIO/variants/MARLIN_CREALITY_STM32F401RC/PinNamesVar.h
 #endif
-========
-#endif
->>>>>>>> upstream/release-2.1.3-beta3:buildroot/share/PlatformIO/variants/MARLIN_F401RE_CREALITY/PinNamesVar.h

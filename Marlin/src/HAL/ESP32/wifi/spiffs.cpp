@@ -1,6 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2020 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -19,32 +19,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
+#ifdef ARDUINO_ARCH_ESP32
 
 #include "../../../inc/MarlinConfigPre.h"
 
-<<<<<<<< HEAD:Marlin/src/gcode/control/M282.cpp
-#if ENABLED(SERVO_DETACH_GCODE)
-
-#include "../gcode.h"
-#include "../../module/servo.h"
-
-/**
- * M282: Detach Servo. P<index>
- */
-void GcodeSuite::M282() {
-
-  if (!parser.seenval('P')) return;
-
-  const int servo_index = parser.value_int();
-  if (WITHIN(servo_index, 0, NUM_SERVOS - 1))
-    servo[servo_index].detach();
-  else
-    SERIAL_ECHO_MSG("Servo ", servo_index, " out of range");
-
-}
-
-#endif // SERVO_DETACH_GCODE
-========
 #if ALL(WIFISUPPORT, WEBSUPPORT)
 
 #include "../../../core/serial.h"
@@ -63,4 +41,3 @@ void spiffs_init() {
 
 #endif // WIFISUPPORT && WEBSUPPORT
 #endif // ARDUINO_ARCH_ESP32
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/ESP32/wifi/spiffs.cpp

@@ -73,15 +73,9 @@ static const uint8_t u8g_dev_st7920_128x64_HAL_init_seq[] PROGMEM = {
   0x038,              // 8 Bit interface (DL=1), basic instruction set (RE=0)
   0x00C,              // Display on, cursor & blink off; 0x08: all off
   0x006,              // Entry mode: Cursor move to right, DDRAM address counter (AC) plus 1, no shift
-<<<<<<< HEAD:Marlin/src/lcd/dogm/u8g_dev_st7920_128x64_HAL.cpp
-  0x002,              // disable scroll, enable CGRAM address
-  0x001,              // clear RAM, needs 1.6 ms
-  U8G_ESC_DLY(100),   // delay 100 ms
-=======
   0x002,              // Disable scroll, enable CGRAM address
   0x001,              // Clear RAM, needs 1.6 ms
   U8G_ESC_DLY(100),   // Delay 100 ms
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/lcd/dogm/u8g/u8g_dev_st7920_128x64_HAL.cpp
 
   U8G_ESC_CS(0),      // Disable chip
   U8G_ESC_END         // End of sequence

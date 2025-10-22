@@ -1,6 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
- * Copyright (c) 2021 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2020 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -21,11 +21,5 @@
  */
 #pragma once
 
-<<<<<<<< HEAD:Marlin/src/HAL/AVR/MarlinSPI.h
-#include <SPI.h>
-
-using MarlinSPI = SPIClass;
-========
 void OTA_init();
 void OTA_handle();
->>>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/ESP32/wifi/ota.h

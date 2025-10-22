@@ -20,13 +20,7 @@
  *
  */
 
-<<<<<<< HEAD:Marlin/src/HAL/STM32/usb_host.cpp
-#include "../platforms.h"
-
-#ifdef HAL_STM32
-=======
 #include "../../platforms.h"
->>>>>>> upstream/release-2.1.3-beta3:Marlin/src/HAL/STM32/sd/usb_host.cpp
 
 #ifdef HAL_STM32
 
